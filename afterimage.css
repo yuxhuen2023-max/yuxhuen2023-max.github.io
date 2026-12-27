@@ -1,0 +1,87 @@
+/* Afterimage / negative and positive prints */
+:root{--silver:#a4dafa;--ice:#e2f2ff;--muted:#a7c6db}
+.home .identity{width:min(810px,72vw);align-items:baseline;gap:clamp(30px,4vw,62px)}
+.home .identity h1{font-size:clamp(51px,5.24vw,82px);letter-spacing:-.055em}
+body.home main{padding:0 0 6svh}
+#fault{width:min(68vw,710px);height:clamp(254px,51svh,545px);position:relative}
+.home .identity{margin-top:clamp(15px,3.1svh,42px)}
+.home .identity .trace-line{height:23px;opacity:.83;margin-bottom:9px}
+.home .identity p{font-size:clamp(15px,1.2vw,18px);letter-spacing:.015em}
+.home .identity .signature:focus-visible{outline-offset:8px}
+.home .identity p .place{letter-spacing:inherit}
+.home header,.home footer{padding-block:clamp(20px,3.5vh,42px)}
+.home.carrier{color:#e8f5ff}
+@media(max-width:760px){
+ #fault{height:min(48svh,97vw);min-height:195px;width:88vw}
+ .home .identity{display:flex;align-items:baseline;flex-wrap:wrap;width:82vw;gap:10px 20px}
+ .home .identity p{margin-top:0;width:100%;font-size:15px}
+ .home .identity .trace-line{display:block;width:20%;height:19px;margin-bottom:6px}
+ .home .identity h1{font-size:clamp(40px,11.9vw,58px)}
+ body.home main{padding-bottom:6svh}
+}
+@media(max-height:615px){
+ #fault{height:41svh;min-height:110px}
+ .home .identity{margin-top:11px}
+ .home .identity h1{font-size:clamp(35px,6.6vh,52px)}
+ body.home main{padding:0 0 2svh}
+ .home header,.home footer{padding-block:13px}
+}
+
+/* The time scale of the page belongs to the composition. */
+:root{--muted:#a7c6db;--page-font:Corbel,"Gill Sans","Avenir Next","Segoe UI",sans-serif}
+body.depths{max-width:1340px}
+body.depths #nav{font-size:16px}
+.depths>header{padding-block:30px 25px}
+.depths .plate figcaption img{
+  margin-left:auto;flex:none;align-self:flex-start;
+  width:38%;height:clamp(80px,min(9vw,15svh),148px);
+  object-fit:contain;object-position:100% 0;
+ }
+body.depths .plate figcaption:has(img){align-items:flex-start;gap:clamp(8px,1vw,15px)}
+body.depths .plate figcaption:has(img) span{padding-right:clamp(8px,1vw,15px);margin-top:2px}
+body .impression.engraved{isolation:isolate}
+body .impression.engraved canvas{height:100%;object-fit:contain;width:100%}
+.depths .plate .engraved .proof{width:100%;left:0;bottom:-12px;opacity:.66}
+.depths .plate .engraved .proof[data-audible]{opacity:1}
+body.depths .plate figcaption{margin:27px 0 0;min-height:37px;align-items:center;letter-spacing:.015em;color:var(--ice)!important}
+.depths .plate figcaption span{font-size:12px;color:var(--signal)}
+.depths main .works-head .plate{width:100%;margin:clamp(14px,3.5vh,56px) 0 0}
+.depths .impression canvas.spectral-plate{position:absolute;max-width:none;inset:-8% auto auto -14%;width:126%;height:115%}
+.depths main .works-list .works-entry[data-selected] .staff-mark i{opacity:var(--strength);transform:scaleX(1)}
+body.depths main .works-list .works-entry[data-selected] a.piece-title{color:#cceaff!important}
+.depths .works-entry .piece-title{transition:color .24s}
+.depths .works-entry[data-selected] .piece-time{color:#cff1ff}
+body.depths main:has(.works-list){grid-template-columns:39% 51%;column-gap:10%}
+body.depths .works-list .works-year h2{letter-spacing:.12em}
+body.depths .works-list .works-year{padding-bottom:clamp(39px,6.8vh,82px)}
+body.depths .works-list .works-entry:not(:last-child){margin-bottom:clamp(26px,4vh,49px)}
+@media(min-width:761px){
+ body.depths main:has(.works-list) .works-head{top:clamp(31px,7vh,103px)}
+ body.depths .section-head h1,body.depths main .works-head h1{font:normal clamp(46px,5.4vw,77px)/1.04 var(--page-font);letter-spacing:-.054em}
+ body.depths main:is([data-page],:has(.works-list)){padding-top:clamp(51px,8vh,112px)}
+ .depths .works-list{padding-top:10px}
+ .depths .works-list .piece-title{font-family:var(--page-font);letter-spacing:-.026em}
+ .depths .works-head .tabs{margin-top:26px}
+ .depths main .works-list .works-year h2{left:-11.6%}
+ body.depths main .impression.engraved{height:clamp(180px,min(24vw,34svh),367px)}
+}
+@media(max-width:760px){
+ body.depths main .works-head .plate{width:28%;margin:0;top:-9px}
+ body.depths main .works-head .plate figcaption{display:none}
+ .depths main .works-list .works-year{padding-bottom:39px}
+ body.depths .works-list .works-entry:not(:last-child){margin-bottom:26px}
+ body.depths .works-head .tabs{column-gap:12px}
+ .depths>header{padding-block:22px 19px}
+}
+
+/* Keep a still frame of the original light and dark prints for devices without WebGL. */
+.backup .home:not(.carrier) #fault::before{background-image:var(--day-print);inset:50% auto auto 50%;transform:translate(-50%,-50%);width:99vw;height:min(122%,91vw);background-size:auto 100%}
+.backup body.home.carrier::after{
+  background-image:var(--night-print);
+  --still-height:min(100svh,145vw);
+  inset:40% auto auto 50%;height:var(--still-height);width:calc(var(--still-height) * 1.526);
+  transform:translate(-50%,-40%);background-position:center;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 15%,#000 85%,transparent);
+  mask-composite:intersect
+}
+.backup body.depths::after{background-image:url("sea/room.webp");background-position:center;opacity:.95}
