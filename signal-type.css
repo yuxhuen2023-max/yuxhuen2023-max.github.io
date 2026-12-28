@@ -1,0 +1,27 @@
+@font-face{font-family:"Space Grotesk";src:url(type/spacegrotesk/font.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{--display:"Space Grotesk",Corbel,sans-serif;--kern:-.039em;--namegap:.046em;--weight:405;--work-kern:-.025em;--work-shrink:.88;--display-shrink:.89}
+html:root body.home main .identity h1 .latin,
+html:root header a.brand .latin{font-family:var(--display)!important;letter-spacing:var(--kern)!important;word-spacing:var(--namegap)!important;font-weight:var(--weight)!important;font-size:calc(1em * var(--display-shrink))!important;font-kerning:normal}
+html:root body.depths main h1{font-family:var(--display)!important;font-weight:var(--weight)!important;letter-spacing:var(--kern)!important;line-height:1.14!important}
+html:root body.depths main .piece-title{font-family:var(--display)!important;letter-spacing:var(--work-kern)!important;font-weight:var(--weight)!important;line-height:1.24!important}
+html:root body.depths main .works-list .piece-title{font-size:calc(30px * var(--work-shrink))!important}
+html:root body.depths .page-copy>p,html:root body.depths p.programme{font-size:18px;line-height:1.72;letter-spacing:.009em}
+html:root body.home .identity p{letter-spacing:.024em}
+@media(min-width:761px){
+ html:root body.depths main :is(.section-head,.works-head) h1{font-size:calc(clamp(46px,5.4vw,77px) * var(--display-shrink))!important}
+}
+@media(max-width:760px){
+ html:root body.depths main .works-list .piece-title{font-size:calc(clamp(21px,4.3vw,25px) * var(--work-shrink))!important}
+ html:root body.depths main :is(.section-head,.works-head) h1{font-size:clamp(30px,8.8vw,46px)!important}
+}
+html:root :is(header #nav>.menu>a,header #nav>a,body.home .identity p){
+ font-family:"Space Grotesk",Corbel,sans-serif;font-size:clamp(13px,1.02vw,16px);letter-spacing:-.008em;font-weight:410
+}
+html:root body.depths main h1{overflow-wrap:anywhere;text-wrap:balance}
+html:root body.depths main :is(.works-head,.section-head) h1{width:fit-content;max-width:100%}
+html:root body.depths main .piece-title{font-weight:420!important}
+@media(max-width:760px){
+ html:root :is(header #nav>.menu>a,header #nav>a){font-size:clamp(12px,3.42vw,14px)}
+ html:root body.depths main :is(.section-head,.works-head) h1{font-size:calc(clamp(30px,8.8vw,46px) * var(--display-shrink))!important}
+ html:root body.depths main .works-list .piece-title{font-size:max(19px,calc(clamp(21px,4.3vw,25px)*var(--work-shrink)))!important}
+}

@@ -930,6 +930,8 @@ body .archive-viewer[open] button:hover{background:#10283b}
 }
 </style>
 <link rel="stylesheet" href="afterimage.css">
+<link rel="stylesheet" href="signal-type.css">
+<script defer src="signal-type.js"></script>
 <canvas id="signal" aria-hidden="true"></canvas>
 <header><a class="brand signature" href="#home" aria-label="YU Zhuen · Home"><span class="latin">YU Zhuen</span><span lang="zh-CN">余铸恩</span></a><nav id="nav"></nav></header>
 <main tabindex="-1"></main>
@@ -2948,7 +2950,10 @@ function clock(now){
  if(now-then<(burst?34:scene===2?(current&&!sound.paused?55:95):32))return;
  const dt=then<0?0:Math.min(145,now-then);then=now;
  drift+=dt*(scene===2?.00032:.00071);
- if(!burst&&now>=noiseAt)burst=disturbance(now);
+ if(!burst&&now>=noiseAt){
+  burst=disturbance(now);
+  document.dispatchEvent(new CustomEvent('sea-interruption',{detail:{force:burst.force}}));
+ }
  if(burst)disturb(now);
  else output.draw(drift,0,0);
 }
