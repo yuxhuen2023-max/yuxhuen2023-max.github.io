@@ -1,36 +1,25 @@
 /* AFTERIMAGE — the time of a body and the time of its reflection. */
-// One print for each local calendar day, sampled at local noon to keep reloads stable.
+// Pick once per page load. Both the renderer and its static fallback use this index.
 // x is the side of the light, y is the terminator as a fraction of the chord.
 const moonCycle=[[1,.65],[1,0],[1,-.55],[1,-1],[-1,-.55],[-1,0],[-1,.65]];
-function chooseMoon(date=new Date()){
- const noon=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);
- // Short phase series from Meeus, Astronomical Algorithms, ch. 48.
- // D is the mean elongation, M and L the solar and lunar mean anomalies.
- const T=(noon.getTime()-Date.UTC(2000,0,1,12))/(36525*86400000);
- const D=297.8501921+T*(445267.1114034-.0018819*T);
- const M=357.5291092+T*(35999.0502909-.0001536*T);
- const L=134.9633964+T*(477198.8675055+.0087414*T);
- const sin=x=>Math.sin(x*Math.PI/180);
- const angle=D+6.289*sin(L)-2.1*sin(M)+1.274*sin(2*D-L)
-             +.658*sin(2*D)+.214*sin(2*L)+.11*sin(D);
- const phase=((angle%360)+360)%360;
- // Keep all seven existing prints. Near conjunction use the adjacent crescent.
- return Math.max(0,Math.min(6,Math.round(phase/45)-1));
-}
-let moonId=chooseMoon(),moonTimer;
-function syncMoon(){
- clearTimeout(moonTimer);
- const now=new Date(),id=chooseMoon(now);
- if(id!==moonId){
-  moonId=id;
-  if(output){
-   output.setMoon();
-   if(still)output.draw(drift,0,0);
-  }else useMoonPrint();
+function chooseMoon(){
+ // A tab remembers only the last phase so a refresh always offers a different one.
+ const key='afterimage.lastMoon';
+ const count=moonCycle.length;
+ let next=Math.floor(Math.random()*count);
+ try{
+  const raw=sessionStorage.getItem(key);
+  const last=Number(raw);
+  if(raw!==null&&Number.isInteger(last)&&last>=0&&last<count&&last===next){
+   next=(last+1+Math.floor(Math.random()*(count-1)))%count;
+  }
+  sessionStorage.setItem(key,String(next));
+ }catch{
+  // File previews and private windows can block storage. The random draw still works.
  }
- const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
- moonTimer=setTimeout(syncMoon,midnight-now+100);
+ return next;
 }
+const moonId=chooseMoon();
 function useMoonPrint(){
  const suffix=moonId===3?'':'-'+moonId;
  document.documentElement.style.setProperty('--day-print','url("sea/cover'+suffix+'.webp")');
@@ -55,9 +44,6 @@ function accentsAt(key,time){
 const exposure={mid:0,hit:0,rim:0,late:0,key:'lunar',phase:0,live:0,bass:0,air:0,x:0,y:0,ghostX:0,ghostY:0,recall:0,age:0,turn:0,scroll:0};
 let aimX=0,aimY=0,lastDraw=0,brandTime=0;
 function initNegative(){
- syncMoon();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMoon()});
- window.addEventListener('pageshow',event=>{if(event.persisted)syncMoon()});
  document.addEventListener('pointermove',e=>{
   aimX=(e.clientX/innerWidth-.5)*2;aimY=(e.clientY/innerHeight-.5)*2;
 
