@@ -1,0 +1,43 @@
+/* Keep the language link outside the four numbered channels. */
+#nav .language{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap;letter-spacing:.025em;font:13px/1.35 var(--mono)}
+#nav .language i{font-style:normal;opacity:.5}
+#nav .language a{font:normal 13px/1.35 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.07em;padding-block:8px;margin-block:-8px}
+#nav .language a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+#portalFrame{position:fixed;inset:0;border:0;width:100%;height:100%;background:white;z-index:99999;color-scheme:light}
+#portalFrame[hidden]{display:none!important}
+html[data-portal],html[data-portal] body{background:white!important;height:100%;overflow:hidden;padding:0!important;margin:0!important;max-width:none;color-scheme:light}
+html[data-portal] body>:not(#portalFrame){display:none!important}
+@media(max-width:950px){
+ body>header #nav{column-gap:clamp(11px,2vw,23px)}
+}
+@media(max-width:780px){
+ body>header #nav{width:100%;justify-content:space-between;gap:10px}
+ body>header #nav>.menu>a:before,body>header #nav>a:before,body.depths header #nav>.menu>a:before,body.depths header #nav>a:before{display:none}
+}
+@media(max-width:520px){
+ body>header #nav{font-size:clamp(12px,3.45vw,15px);gap:5px}
+ #nav .language{gap:4px}
+ #nav .language a{font-size:12px}
+ #nav .language span,#nav .language i{display:none}
+}
+@media(max-width:370px){body>header #nav{letter-spacing:-.03em;font-size:11.8px}}
+@media print{html[data-portal],html[data-portal] body{height:auto;overflow:visible}html[data-portal] #portalFrame{position:static;display:block}
+html[data-portal] #portalFrame[data-statement]{height:calc(100vh - 5px)!important}}
+/* The two signatures are permanent home links, distinct from the language toggle. */
+body footer .identities{display:inline-flex;align-items:baseline;gap:11px;white-space:nowrap;font:400 13px/1.55 var(--display),sans-serif;letter-spacing:.006em}
+body footer .identities a,.home footer .identities a{display:inline-block;color:inherit;font-weight:400;text-decoration:none;padding:8px 0;margin:-8px 0}
+body footer .identities a[lang=zh-CN]{font:400 12px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.052em}
+body footer .identities>span{opacity:.5}
+body footer .identities a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+body footer .identities a:focus-visible{outline:1px dotted currentColor;outline-offset:3px}
+@media (max-width:510px){
+ body:not(.home) footer .identities{order:3;width:100%;justify-content:center;margin-top:7px}
+ body footer .identities{gap:7px;font-size:12px}
+ body footer .identities a[lang=zh-CN]{letter-spacing:0}
+ .home footer{column-gap:7px}
+}
+@media(max-width:359px){
+ .home footer{font-size:12px}
+ .home footer .identities{gap:5px}
+}
+

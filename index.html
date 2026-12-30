@@ -931,11 +931,22 @@ body .archive-viewer[open] button:hover{background:#10283b}
 </style>
 <link rel="stylesheet" href="afterimage.css">
 <link rel="stylesheet" href="signal-type.css">
+<script>
+// Draw once on each full load of the default landing page. In-site navigation never rolls.
+if(performance.getEntriesByType('navigation')[0]?.type==='reload' &&
+   (location.hash==='#home'||location.hash==='#zh/home')){
+  history.replaceState(history.state,'',location.href.split('#')[0]);
+}
+const landingPage=!location.hash && Math.random()<0.05 ? 'zh/home' : 'home';
+let chineseNow=(location.hash.slice(1)||landingPage).startsWith('zh/');
+if(chineseNow)document.documentElement.setAttribute('data-portal','');
+</script>
+<link rel="stylesheet" href="assets/switch.css">
 <script defer src="signal-type.js"></script>
 <canvas id="signal" aria-hidden="true"></canvas>
 <header><a class="brand signature" href="#home" aria-label="YU Zhuen · Home"><span class="latin">YU Zhuen</span><span lang="zh-CN">余铸恩</span></a><nav id="nav"></nav></header>
 <main tabindex="-1"></main>
-<footer><span>Yulin / Shanghai</span><a href="#home">Home</a></footer>
+<footer><span>Yulin / Shanghai</span><span class="identities"><a href="#home" data-door lang="en" hreflang="en">Composer</a><span aria-hidden="true">/</span><a href="#zh/home" data-door lang="zh-CN" hreflang="zh-CN">个人作曲办公室</a></span><a href="#home">Home</a></footer>
 <script src="vendor/gsap.min.js"></script>
 <script src="timbres.js"></script>
 <script src="littoral.js"></script>
@@ -1382,6 +1393,8 @@ function navigation(group,sub){
  nav.innerHTML=Object.entries(sections).map(([key,label])=>!categories[key]?link(key,label,key===group):
   `<div class="menu"><a href="#${key}" aria-expanded="false" aria-controls="list-${key}" ${key===group?'aria-current="true"':''}>${label}</a><div class="panel" id="list-${key}" hidden><div>${categoryLinks(key,key===group?sub:null)}</div></div></div>`
  ).join('');
+ nav.insertAdjacentHTML('beforeend','<span class="language"><span lang="en">EN</span><i aria-hidden="true">/</i><a id="toZh" href="#zh/home" lang="zh-CN" hreflang="zh-CN">中文</a></span>');
+ if(window.Yu)window.Yu.updateLink();
  for(const menu of nav.querySelectorAll('.menu')){
   const trigger=menu.firstElementChild;
   let touch=false;
@@ -1785,6 +1798,7 @@ function timeline(){
  }
 }
 function syncSound(){
+ if(window.Yu)window.Yu.trackChanged();
  for(const btn of document.querySelectorAll('button[data-track]')){
   const id=btn.dataset.track,on=id===current&&!sound.paused;
   const label=(on?'Pause ':'Play ')+find(id).title;
@@ -2940,6 +2954,7 @@ function advance(now){
 }
 let pressTime=0;
 function clock(now){
+ if(chineseNow)return;
  raf=requestAnimationFrame(clock);
  if(pass){advance(now);return}
  if(still||!output)return;
@@ -2968,7 +2983,7 @@ function playState(){
 quietMotion.addEventListener('change',()=>{still=quietMotion.matches;playState()});
 // Drive routing from the displayed page, independent of mouse, touch, name,
 // dropdown, deep link, player or history. Returning home keeps the dark cover.
-window.addEventListener('hashchange',()=>{
+function englishNavigation(){
  stopEcho();
  const section=location.hash.slice(1).split('/')[0];
  const returning=inside&&(section==='home'||!section);
@@ -2976,12 +2991,12 @@ window.addEventListener('hashchange',()=>{
  clearTimeout(hover);pass=null;burst=null;clearDamage();
  noiseAt=nextRest(performance.now());
  show();
-});
+}
 window.addEventListener('resize',()=>{stopEcho();resetRaster()});
 window.addEventListener('scroll',()=>{if(!scene&&!pass)resetRaster()},{passive:true});
 document.addEventListener('visibilitychange',()=>{
  stopEcho();cancelAnimationFrame(raf);
- if(!document.hidden){burst=null;marginAt=performance.now()+rand(820,1260);noiseAt=nextRest(performance.now());then=-1;raf=requestAnimationFrame(clock)}
+ if(!document.hidden&&!chineseNow){burst=null;marginAt=performance.now()+rand(820,1260);noiseAt=nextRest(performance.now());then=-1;raf=requestAnimationFrame(clock)}
 });
 new ResizeObserver(()=>{if(!pass)resetRaster()}).observe(main);
 // The same stepped cuts at type size, confined to the element under the pointer.
@@ -3161,6 +3176,8 @@ function setupControls(root){
 setupControls(document);
 
 
-initNegative();show();settlePrint();raf=requestAnimationFrame(clock);
+initNegative();
 </script>
-</html>
+<script src="assets/frame.js"></script>
+<script src="assets/dispatch.js"></script>
+</body></html>
