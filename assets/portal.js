@@ -166,7 +166,7 @@ function bio(){
  <p>2023 年，Ensemble NOMAD 在成都城市音乐厅首演其作品${path('work/rising','《Rising from the Sea’s Depths to Touch the Celestial》')}。该作获第十九届中国“阳光杯”新作品作曲比赛一等奖及 Ensemble NOMAD 特别奖。2024 年，该团在东京歌剧城再次演出这部作品。</p>
  <p>余铸恩是东京烤鸭（Tokyo Duck）的核心成员。钢琴三重奏${path('work/lunar','《月晕》')}受该团第二场音乐会委约而作。</p>
  <p>其作品曾在中国、日本、美国、德国等地演出，并曾与 Ensemble Free Labo、Contemporary Art Music Project 等团体合作首演。乐谱由人民音乐出版社、北京现代出版社及德国硕特音乐出版社（Schott Music）等出版。</p>
- <p>2018 年至 2023 年在武汉音乐学院学习作曲，师从 Luo Yi 和 Zhao Xi。现于上海音乐学院攻读作曲硕士学位，师从周湘林教授。</p>
+ <p>2018 年至 2023 年在武汉音乐学院学习作曲，师从罗毅和赵曦。现于上海音乐学院攻读作曲硕士学位，师从周湘林教授。</p>
  <p>他也为${path('commercial','影视及其他媒体')}作曲、编曲。</p>
  ${head('主要生活地')}<p>玉林　·　南京（2017）　·　武汉（2018）　·　上海（2023）</p>
  <div class="actions">${path('statement','关于进一步明确个人作曲工作指导思想的若干意见','action')}${path('honors','荣誉出版','action')}</div></div>`
