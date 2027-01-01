@@ -128,7 +128,7 @@ function lobby(k){
  if(k==='receipts')return head+'<section class="records"><h1>本次访问的办件</h1>'+(receipts.length?table(['时间','事项','状态','结果'],receipts.map(t=>[t.time,'《'+name(t.id)+'》作品试听','已办结',path(t.route,'查看批复')])):'<p>暂无办件。直接试听无需审批，不产生办件记录。</p>')+'<p class="muted">本页记录仅在本次打开期间保留，刷新后清空。</p><div class="actions">'+path('listen','办理试听批复','action')+path('service','返回大厅')+'</div></section>'
  return `<section class="hallBanner"><div><h1>作品试听一件事</h1><p>免登录　　零材料　　即时办理</p></div><div>${path('listen',icon('paper')+' 自助签批')}${path('receipts',icon('search')+' 办件查询')}</div></section>
  <div class="deskcols"><section><div class="deskhead"><h2>录音试听</h2><label><input id="need" type="search" placeholder="输入曲名或乐器" aria-label="筛选录音">${icon('search')}</label></div>
- <div class="tunes">${works.filter(w=>recordings[w.id]).map(w=>'<div class="tune" data-id="'+w.id+'">'+path('work/'+w.id,'<img src="'+w.image+'" alt=""><div><b>'+name(w.id)+'</b><small>'+cn[w.id][1]+'</small></div>')+'<time>'+clock(recordings[w.id].seconds)+'</time>'+rec(w.id)+'</div>').join('')}</div>
+ <div class="tunes">${works.filter(w=>recordings[w.id]).map(w=>'<div class="tune" data-id="'+w.id+'">'+path('work/'+w.id,(w.image?'<img src="'+w.image+'" alt="">':'')+'<div><b>'+name(w.id)+'</b><small>'+cn[w.id][1]+'</small></div>')+'<time>'+clock(recordings[w.id].seconds)+'</time>'+rec(w.id)+'</div>').join('')}</div>
  <p hidden id="emptyResult">没有匹配的录音。可尝试搜索“钢琴”或“月晕”。</p></section>
  <aside><h2>办事指南</h2><dl><dt>服务对象</dt><dd>全体听众</dd><dt>受理条件</dt><dd>有听的意愿</dd><dt>事项类型</dt><dd>公共文化服务</dd><dt>办理时限</dt><dd>当场办结</dd><dt>收费标准</dt><dd>不收费</dd></dl><h2>常见问题</h2>
  <details><summary>试听需要申请吗？</summary>请直接点击试听。需要纸质批复的听众可自愿办理签批。</details>

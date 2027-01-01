@@ -22,7 +22,7 @@ const cn={
  dawn:['黎明：一首小诗','艺术歌曲，女高音与钢琴，海子词'],fugue:['Quartal Fugue in G','木管五重奏改编版（2020）'],
  tianmen:['天门画卷','管弦乐'],flyleaves:['扉页','长笛、小提琴、大提琴与钢琴']
 }
-const keys=['sailing','sunset','sky','dawn','fugue','tianmen','flyleaves']
+const keys=['sailing','sunset','sky','dawn','fugue','tianmen']
 const works=[...items,...catalogueOnly.map((v,i)=>({...v,id:v.archiveId||keys[i]}))].sort((a,b)=>b.year-a.year)
 const find=id=>works.find(w=>w.id===id),name=id=>cn[id]?.[0]||find(id)?.title||id
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -134,7 +134,7 @@ function layout(current,content,title=routes[current],side=true){
  return '<div class="crumbs">当前位置　'+crumbs+'</div><div class="'+(side?' columns':'page')+'">'+(side?'<aside class="side"><h2>'+routes[owner]+'</h2>'+sidebar.map(k=>path(k,routes[k]+icon('arrow'),current===k?'here':'')).join('')+'</aside>':'')+'<section class="document">'+(side?'<h1>'+title+'</h1>':'')+content+'</section></div>'
 }
 function collection(filter='all'){
- let filtered=works.filter(w=>filter==='all'||(filter==='listen'?recordings[w.id]:filter==='leaf'?w.page:filter==='entry'?!w.note:false))
+ let filtered=works.filter(w=>filter==='all'||(filter==='listen'?recordings[w.id]:filter==='leaf'?w.page:filter==='entry'?!w.note&&!recordings[w.id]:false))
  return '<div class="filters">'+[['all','全部作品'],['listen','可试听'],['leaf','附谱页'],['entry','仅目录']].map(([k,l])=>path('works/'+k,l,k===filter?'active':'')).join('')+path('commercial','影视与应用音乐')+'</div><div class="works">'+filtered.map(w=>'<div class="entry"><time>'+w.year+'</time>'+path('work/'+w.id,(w.image?'<img alt="" loading="lazy" src="'+w.image+'">':'')+'<span><b>'+name(w.id)+'</b><small>'+cn[w.id][1]+'</small></span>')+rec(w.id)+'</div>').join('')+'</div>'
 }
 function service(){
